@@ -18,7 +18,7 @@ app.use("/auth", authRoute);
 
 // Protected routes (token required)
 app.use("/employee", authenticate, authorizeRole("Employee"), employeeRoutes);
-app.use("/admin", authenticate, authorizeRole("Admin"), adminRoute);
+app.use("/admin", adminRoute);
 app.use("/project", authenticate, projectRoute);
 app.use("/task", authenticate, tasksRoutes);
 app.use("/tenant", authenticate, authorizeRole("Admin"), tenantRoute);

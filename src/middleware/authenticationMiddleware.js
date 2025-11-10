@@ -4,7 +4,9 @@ const authenticate = (req, res, next) => {
   const authHeader = req.headers.authorization;
 
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
-    return res.status(401).json({ message: "Token not provided or invalid format" });
+    return res
+      .status(401)
+      .json({ message: "Token not provided or invalid format" });
   }
 
   // ✅ FIXED HERE — split by space, not by empty string

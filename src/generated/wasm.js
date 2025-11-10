@@ -182,7 +182,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "C:\\Users\\Admin\\Desktop\\Multi-Tenant Task Management\\src\\generated",
+      "value": "C:\\Users\\Admin\\Desktop\\Multi-Tenant Task Management\\Multi-Tenant-Task-Management\\src\\generated",
       "fromEnvVar": null
     },
     "config": {
@@ -196,11 +196,11 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "C:\\Users\\Admin\\Desktop\\Multi-Tenant Task Management\\prisma\\schema.prisma",
+    "sourceFilePath": "C:\\Users\\Admin\\Desktop\\Multi-Tenant Task Management\\Multi-Tenant-Task-Management\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
-    "rootEnvPath": "../../.env",
+    "rootEnvPath": null,
     "schemaEnvPath": "../../.env"
   },
   "relativePath": "../../prisma",
@@ -210,7 +210,6 @@ const config = {
     "db"
   ],
   "activeProvider": "postgresql",
-  "postinstall": false,
   "inlineDatasources": {
     "db": {
       "url": {
@@ -219,8 +218,8 @@ const config = {
       }
     }
   },
-  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider = \"prisma-client-js\" // use prisma-client-js, not prisma-client\n  output   = \"../src/generated\" // optional: relative to schema.prisma\n}\n\ndatasource db {\n  provider = \"postgresql\"\n  url      = env(\"DATABASE_URL\")\n}\n\nmodel Tenant {\n  id        Int       @id @default(autoincrement())\n  name      String\n  users     User[]\n  projects  Project[]\n  createdAt DateTime  @default(now())\n}\n\nmodel Role {\n  id    Int    @id @default(autoincrement())\n  name  String @unique\n  users User[]\n}\n\nmodel User {\n  id          Int             @id @default(autoincrement())\n  tenantId    Int\n  tenant      Tenant          @relation(fields: [tenantId], references: [id])\n  roleId      Int\n  role        Role            @relation(fields: [roleId], references: [id])\n  firstName   String\n  lastName    String\n  email       String          @unique\n  phonenumber String\n  password    String\n  projects    ProjectMember[]\n  tasks       Task[]\n  createdAt   DateTime        @default(now())\n}\n\nmodel Project {\n  id          Int             @id @default(autoincrement())\n  tenantId    Int\n  tenant      Tenant          @relation(fields: [tenantId], references: [id])\n  name        String\n  description String\n  status      TaskStatus      @default(PENDING)\n  tasks       Task[]\n  members     ProjectMember[]\n  createdAt   DateTime        @default(now())\n}\n\nmodel ProjectMember {\n  id        Int     @id @default(autoincrement())\n  projectId Int\n  project   Project @relation(fields: [projectId], references: [id])\n  userId    Int\n  user      User    @relation(fields: [userId], references: [id])\n\n  @@unique([projectId, userId])\n}\n\nmodel Task {\n  id           Int        @id @default(autoincrement())\n  projectId    Int\n  project      Project    @relation(fields: [projectId], references: [id])\n  assignedToId Int?\n  assignedTo   User?      @relation(fields: [assignedToId], references: [id])\n  title        String\n  description  String?\n  status       TaskStatus @default(PENDING)\n  priority     String     @default(\"Medium\") // Low, Medium, High\n  dueDate      DateTime?\n  createdAt    DateTime   @default(now())\n}\n\nenum TaskStatus {\n  PENDING\n  ACTIVE\n  IN_PROGRESS\n  COMPLETED\n}\n",
-  "inlineSchemaHash": "1765f5894ba7841b5cce99fde6111362e6d318118e165fe2702f274afa621a6d",
+  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider = \"prisma-client-js\" // use prisma-client-js, not prisma-client\n  output   = \"../src/generated\" // optional: relative to schema.prisma\n}\n\ndatasource db {\n  provider = \"postgresql\"\n  url      = env(\"DATABASE_URL\")\n}\n\nmodel Tenant {\n  id        Int       @id @default(autoincrement())\n  name      String\n  users     User[]\n  projects  Project[]\n  createdAt DateTime  @default(now())\n}\n\nmodel Role {\n  id    Int    @id @default(autoincrement())\n  name  String @unique\n  users User[]\n}\n\nmodel User {\n  id          Int             @id @default(autoincrement())\n  tenantId    Int?\n  tenant      Tenant?         @relation(fields: [tenantId], references: [id])\n  roleId      Int\n  role        Role            @relation(fields: [roleId], references: [id])\n  firstName   String\n  lastName    String\n  email       String          @unique\n  phonenumber String\n  password    String\n  projects    ProjectMember[]\n  tasks       Task[]\n  createdAt   DateTime        @default(now())\n}\n\nmodel Project {\n  id          Int             @id @default(autoincrement())\n  tenantId    Int\n  tenant      Tenant          @relation(fields: [tenantId], references: [id])\n  name        String\n  description String\n  status      TaskStatus      @default(PENDING)\n  tasks       Task[]\n  members     ProjectMember[]\n  createdAt   DateTime        @default(now())\n}\n\nmodel ProjectMember {\n  id        Int     @id @default(autoincrement())\n  projectId Int\n  project   Project @relation(fields: [projectId], references: [id])\n  userId    Int\n  user      User    @relation(fields: [userId], references: [id])\n\n  @@unique([projectId, userId])\n}\n\nmodel Task {\n  id           Int        @id @default(autoincrement())\n  projectId    Int\n  project      Project    @relation(fields: [projectId], references: [id])\n  assignedToId Int?\n  assignedTo   User?      @relation(fields: [assignedToId], references: [id])\n  title        String\n  description  String?\n  status       TaskStatus @default(PENDING)\n  priority     String     @default(\"Medium\") // Low, Medium, High\n  dueDate      DateTime?\n  createdAt    DateTime   @default(now())\n}\n\nenum TaskStatus {\n  PENDING\n  ACTIVE\n  IN_PROGRESS\n  COMPLETED\n}\n",
+  "inlineSchemaHash": "684606cf62c98b33950f1f98f5c3504cfa37fd152c32fe2440cd1c7e2107c24e",
   "copyEngine": true
 }
 config.dirname = '/'

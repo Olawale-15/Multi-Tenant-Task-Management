@@ -5,12 +5,15 @@ import bcrypt from "bcryptjs";
 
 const router = express.Router();
 
-router.post("/", async (req, res) => {
+router.post("/login", async (req, res) => {
   const { email, password } = req.body;
   try {
     const user = await prisma.user.findUnique({
       where: {
         email: email,
+      },
+      include: {
+        role: true,
       },
     });
     if (!email) {

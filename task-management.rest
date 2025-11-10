@@ -1,0 +1,28 @@
+# POST http://localhost:3000/admin/register-admin
+# Content-Type:  application/json
+
+# {
+#   "firstName": "Abdus-Salaam",
+#   "lastName": "Abdul-Qayyum",
+#   "email": "test@gmail.com",
+#   "phonenumber": "09138888371",
+#   "password": "test123"
+# }
+
+//Add Tenant
+POST http://localhost:3000/tenant
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFkbWluIiwiaWF0IjoxNzYyODE1NDg1LCJleHAiOjE3NjI5MDE4ODV9.gjfh22ficbWi7IpnacsirH0SIvQfaYWs5tolW6X1uHk
+
+{
+  "name": "Firewall Tech"
+}
+
+//Login
+# POST http://localhost:3000/auth/login
+# Content-Type: application/json
+
+# {
+#   "email": "test@gmail.com",
+#   "password": "test123"
+# }

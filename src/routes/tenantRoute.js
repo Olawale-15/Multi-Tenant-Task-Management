@@ -6,7 +6,7 @@ const router = express.Router();
 router.post("/", async (req, res) => {
   const { name } = req.body;
   try {
-    const existingTenant = await prisma.tenant.findUnique({
+    const existingTenant = await prisma.tenant.findFirst({
       where: {
         name: name,
       },

@@ -30,8 +30,8 @@ model Role {
 
 model User {
   id          Int             @id @default(autoincrement())
-  tenantId    Int
-  tenant      Tenant          @relation(fields: [tenantId], references: [id])
+  tenantId    Int?
+  tenant      Tenant?         @relation(fields: [tenantId], references: [id])
   roleId      Int
   role        Role            @relation(fields: [roleId], references: [id])
   firstName   String

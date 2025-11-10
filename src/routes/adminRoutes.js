@@ -34,7 +34,7 @@ router.post("/register-admin", async (req, res) => {
         email,
         phonenumber,
         password: hashedPassword,
-        role: { connect: { name: existingRole.id } },
+        role: { connect: { id: existingRole.id } },
       },
     });
 
@@ -53,49 +53,49 @@ router.post("/register-admin", async (req, res) => {
   }
 });
 
-//Add Employee to Tenant
-router.post("/:userId/add-employee-tenant", async (req, res) => {
-  const { userId } = req.params;
-  const { tenantId } = req.body;
-  try {
-    const user = await prisma.user.findUnique({
-      where: {
-        id: parseInt(userId),
-      },
-    });
-    if (!user) {
-      return res.status(404).json({ message: "User not found" });
-    }
+// //Add Employee to Tenant
+// router.post("/:userId/add-employee-tenant", async (req, res) => {
+//   const { userId } = req.params;
+//   const { tenantId } = req.body;
+//   try {
+//     const user = await prisma.user.findUnique({
+//       where: {
+//         id: parseInt(userId),
+//       },
+//     });
+//     if (!user) {
+//       return res.status(404).json({ message: "User not found" });
+//     }
 
-    const tenant = await prisma.tenant.findUnique({
-      where: {
-        id: parseInt(tenantId),
-      },
-    });
+//     const tenant = await prisma.tenant.findUnique({
+//       where: {
+//         id: parseInt(tenantId),
+//       },
+//     });
 
-    if (!tenant) {
-      return res.status(404).json({ message: "Tenant not found" });
-    }
+//     if (!tenant) {
+//       return res.status(404).json({ message: "Tenant not found" });
+//     }
 
-    const addUserToTenant = await prisma.user.update({
-      where: {
-        id: parseInt(userId),
-      },
-      data: {
-        tenantId: tenant.id,
-      },
-    });
+//     const addUserToTenant = await prisma.user.update({
+//       where: {
+//         id: parseInt(userId),
+//       },
+//       data: {
+//         tenantId: tenant.id,
+//       },
+//     });
 
-    res
-      .status(200)
-      .json({
-        message: "Employee add successfully to tenant",
-        user: addUserToTenant,
-      });
-  } catch (error) {
-    console.error(error.message);
-    return res.status(500).json({ message: "Server error" });
-  }
-});
+//     res
+//       .status(200)
+//       .json({
+//         message: "Employee add successfully to tenant",
+//         user: addUserToTenant,
+//       });
+//   } catch (error) {
+//     console.error(error.message);
+//     return res.status(500).json({ message: "Server error" });
+//   }
+// });
 
 export default router;
